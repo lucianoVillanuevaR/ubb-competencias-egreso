@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Visualiza el avance en competencias de egreso de Diseño Industrial de la Universidad del Bío-Bío. Archivos procesados localmente."
+    />
+    <title>Competencias de egreso · Diseño Industrial UBB</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script defer src="assets/vendor/chart.umd-4.4.8.js"></script>
+    <script defer src="assets/vendor/papaparse-5.5.3.min.js"></script>
+    <script type="module" src="assets/js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <header class="site-header wrap">
+      <a href="./" class="brand" aria-label="Inicio, Universidad del Bío-Bío"
+        ><span class="brand-mark" aria-hidden="true">UBB<span>↗</span></span
+        ><span
+          >Universidad del Bío-Bío<small
+            >Escuela de Diseño Industrial</small
+          ></span
+        ></a
+      >
+      <nav aria-label="Navegación principal">
+        <a href="#workspace">Visualizador</a><a href="#guide">Cómo funciona</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">
+            <span aria-hidden="true"></span> DISEÑO INDUSTRIAL · PRÁCTICA
+            PROFESIONAL II
+          </p>
+          <h1 id="hero-title">Tu avance,<br />desde otra perspectiva.</h1>
+          <p class="intro">
+            Explora las competencias de egreso en una vista clara. Carga tus
+            datos y reconoce el camino recorrido.
+          </p>
+          <a href="#workspace" class="button primary"
+            >Comenzar visualización <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <aside class="hero-note">
+          <span class="note-icon" aria-hidden="true">◎</span>
+          <p>Una mirada a tus competencias</p>
+          <span>Datos claros para acompañar<br />tu proceso de formación.</span>
+          <div class="scale"><span>0</span><i></i><span>100</span></div>
+          <small>Escala de avance</small>
+        </aside>
+      </section>
+      <div class="workspace-band" id="workspace">
+        <section class="wrap workspace" aria-labelledby="workspace-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">TU ESPACIO DE ANÁLISIS</p>
+              <h2 id="workspace-title">De los datos a la perspectiva</h2>
+            </div>
+            <span class="privacy"
+              ><span aria-hidden="true">◉</span> Tus archivos permanecen en este
+              dispositivo</span
+            >
+          </div>
+          <div class="workspace-grid">
+            <div class="sources">
+              <section class="card source-card" aria-labelledby="csv-title">
+                <div class="card-heading">
+                  <span class="file-icon" aria-hidden="true">CSV</span
+                  ><span class="badge">Visualización disponible</span>
+                </div>
+                <h3 id="csv-title">Datos de competencias</h3>
+                <p>
+                  Carga un CSV para construir tu gráfico de araña con una o
+                  varias series.
+                </p>
+                <label class="file-label" for="csv-input"
+                  >Seleccionar o reemplazar CSV</label
+                ><input
+                  id="csv-input"
+                  type="file"
+                  accept=".csv,text/csv"
+                  aria-describedby="csv-help csv-status"
+                />
+                <p id="csv-help" class="hint">
+                  CSV · Hasta 5 MB · Valores entre 0 y 100
+                </p>
+                <p
+                  id="csv-status"
+                  class="status"
+                  role="status"
+                  aria-live="polite"
+                >
+                  Aún no has seleccionado un CSV.
+                </p>
+                <button
+                  id="csv-clear"
+                  class="text-button"
+                  type="button"
+                  disabled
+                >
+                  Limpiar resultados
+                </button>
+                <details class="format-help">
+                  <summary>Formato y archivos del profesor</summary>
+                  <p>
+                    La primera fila contiene los encabezados. La primera columna
+                    define los ejes; cada columna restante es una serie.
+                    Separadores: coma, punto y coma o tabulación. Los decimales
+                    usan punto.
+                  </p>
+                  <div class="sample-links">
+                    <a href="originals/example.csv" download>example.csv ↓</a
+                    ><a href="originals/Sample2.csv" download>Sample2.csv ↓</a>
+                  </div>
+                </details>
+              </section>
+              <section class="card source-card" aria-labelledby="pdf-title">
+                <div class="card-heading">
+                  <span class="file-icon muted" aria-hidden="true">PDF</span
+                  ><span class="badge neutral">Vista previa local</span>
+                </div>
+                <h3 id="pdf-title">Documento de referencia</h3>
+                <p>
+                  Revisa un documento PDF mientras exploras tus datos. La
+                  extracción de información está pendiente.
+                </p>
+                <label class="file-label" for="pdf-input"
+                  >Seleccionar o reemplazar PDF</label
+                ><input
+                  id="pdf-input"
+                  type="file"
+                  accept=".pdf,application/pdf"
+                  aria-describedby="pdf-help pdf-status"
+                />
+                <p id="pdf-help" class="hint">
+                  PDF · Hasta 20 MB · Sin almacenamiento permanente
+                </p>
+                <p
+                  id="pdf-status"
+                  class="status"
+                  role="status"
+                  aria-live="polite"
+                >
+                  Aún no has seleccionado un PDF.
+                </p>
+                <button
+                  id="pdf-clear"
+                  class="text-button"
+                  type="button"
+                  disabled
+                >
+                  Retirar documento
+                </button>
+              </section>
+            </div>
+            <section class="card results" aria-labelledby="results-title">
+              <div class="results-heading">
+                <div>
+                  <p class="eyebrow">VISUALIZACIÓN</p>
+                  <h3 id="results-title">Mapa de competencias</h3>
+                </div>
+                <span class="badge neutral">Escala 0–100</span>
+              </div>
+              <div id="chart-empty" class="empty-state">
+                <svg
+                  viewBox="0 0 160 160"
+                  width="150"
+                  height="150"
+                  aria-hidden="true"
+                >
+                  <g fill="none" stroke="currentColor">
+                    <path
+                      d="M80 10 141 45 141 115 80 150 19 115 19 45Z M80 33 121 57 121 103 80 127 39 103 39 57Z M80 57 100 68 100 92 80 103 60 92 60 68Z"
+                    />
+                    <path d="M80 10V150 M19 45 141 115 M19 115 141 45" />
+                  </g>
+                  <circle cx="80" cy="80" r="5" fill="currentColor" />
+                </svg>
+                <h4>Tu próximo avance empieza aquí</h4>
+                <p>
+                  Selecciona un archivo CSV para ver sus ejes<br />y comparar
+                  sus series en el gráfico.
+                </p>
+              </div>
+              <div id="chart-results" hidden>
+                <p id="chart-summary" class="hint"></p>
+                <div class="chart-container">
+                  <canvas
+                    id="competency-chart"
+                    role="img"
+                    aria-label="Gráfico de araña de competencias. Los valores completos están en la tabla siguiente."
+                  ></canvas>
+                </div>
+                <div
+                  id="chart-legend"
+                  class="chart-legend"
+                  role="group"
+                  aria-label="Series del gráfico"
+                ></div>
+                <details class="data-details">
+                  <summary>Consultar valores del gráfico</summary>
+                  <div
+                    class="table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Tabla de valores de competencias"
+                  >
+                    <table id="data-table"></table>
+                  </div>
+                </details>
+              </div>
+              <p class="chart-footnote">
+                Cada eje representa una competencia; cada trazo, una serie del
+                CSV.
+              </p>
+            </section>
+          </div>
+          <section
+            id="pdf-preview"
+            class="card preview"
+            hidden
+            aria-labelledby="preview-title"
+          >
+            <div class="results-heading">
+              <h3 id="preview-title">Vista previa del documento</h3>
+              <a id="pdf-open" target="_blank" rel="noopener"
+                >Abrir PDF en otra pestaña ↗</a
+              >
+            </div>
+            <p class="hint">
+              Si tu navegador no muestra el documento, usa el enlace para
+              abrirlo.
+            </p>
+            <iframe
+              id="pdf-frame"
+              title="Vista previa del PDF seleccionado"
+            ></iframe>
+          </section>
+        </section>
+      </div>
+      <section id="guide" class="wrap guide" aria-labelledby="guide-title">
+        <div>
+          <p class="eyebrow">UN PROCESO SIMPLE</p>
+          <h2 id="guide-title">Cómo funciona</h2>
+        </div>
+        <ol>
+          <li>
+            <span>01</span>
+            <h3>Selecciona tus datos</h3>
+            <p>Usa un CSV con etiquetas y valores de competencias.</p>
+          </li>
+          <li>
+            <span>02</span>
+            <h3>Explora el gráfico</h3>
+            <p>
+              Consulta valores y activa o desactiva series desde la leyenda.
+            </p>
+          </li>
+          <li>
+            <span>03</span>
+            <h3>Revisa y vuelve a cargar</h3>
+            <p>
+              Reemplaza tus archivos o limpia los resultados cuando quieras.
+            </p>
+          </li>
+        </ol>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Universidad del Bío-Bío · Diseño Industrial</span
+      ><span>Visualizador de competencias de egreso · MVP</span>
+    </footer>
+  </body>
+</html>

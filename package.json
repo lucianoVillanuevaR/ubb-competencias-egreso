@@ -1,0 +1,13 @@
+{
+  "name": "ubb-competencias-egreso",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "@axe-core/playwright": "4.11.1"
+  }
+}

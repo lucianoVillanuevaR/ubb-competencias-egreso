@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spiderweb Chart Generator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .chart-container {
+            width: 600px;
+            height: 600px;
+            margin: 20px auto;
+        }
+        #csvInput {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Spiderweb Chart Generator</h1>
+    <input type="file" id="csvInput" accept=".csv" />
+    <div class="chart-container">
+        <canvas id="myChart"></canvas>
+    </div>
+    <script>
+        // Get the canvas element
+        const ctx = document.getElementById('myChart').getContext('2d');
+
+        // Create the radar chart
+        const chart = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Values',
+                    data: [],
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    r: {
+                        min: 0,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+        // Add event listener to the CSV input
+        document.getElementById('csvInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const csvContent = e.target.result;
+                const lines = csvContent.split('\n').filter(line => line.trim() !== '');
+                const labels = lines[0].split(',').slice(1);
+                const values = lines.slice(1).map(line => line.split(',')[1]);
+                chart.data.labels = labels;
+                chart.data.datasets[0].data = values;
+                chart.update();
+            };
+            reader.readAsText(file);
+        });
+    </script>
+</body>
+</html>
