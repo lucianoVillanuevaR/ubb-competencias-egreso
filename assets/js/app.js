@@ -9,7 +9,17 @@ function fileModule(kind, load, clear) {
   const input = byId(`${kind}-input`);
   const reset = byId(`${kind}-clear`);
   const status = byId(`${kind}-status`);
+  const label = document.querySelector(`label[for="${input.id}"]`);
+  const action = input.parentElement.querySelector(".file-picker-action");
   let revision = 0;
+  const setSelectionState = (selected) => {
+    reset.disabled = !selected;
+    reset.hidden = !selected;
+    const text = `${selected ? "Reemplazar" : "Seleccionar"} ${kind.toUpperCase()}`;
+    label.textContent = text;
+    action.textContent = text;
+    input.title = text;
+  };
   const announce = (message, state = "") => {
     status.textContent = message;
     status.className = `status ${state}`;
@@ -20,7 +30,7 @@ function fileModule(kind, load, clear) {
     if (!file) return;
     const current = ++revision;
     clear();
-    reset.disabled = false;
+    setSelectionState(true);
     announce(`Revisando ${file.name}…`);
     try {
       const apply = await load(file);
@@ -30,6 +40,7 @@ function fileModule(kind, load, clear) {
     } catch (error) {
       if (current !== revision) return;
       clear();
+      setSelectionState(false);
       announce(
         error.message || "No se pudo leer el archivo. Inténtalo nuevamente.",
         "error",
@@ -42,7 +53,7 @@ function fileModule(kind, load, clear) {
     ++revision;
     clear();
     input.value = "";
-    reset.disabled = true;
+    setSelectionState(false);
     announce(`Aún no has seleccionado un ${kind.toUpperCase()}.`);
   };
   reset.addEventListener("click", () => {
@@ -61,14 +72,16 @@ fileModule(
       byId("chart-results").hidden = false;
       renderChart(byId("competency-chart"), data, byId("chart-legend"));
       renderTable(byId("data-table"), data);
+      byId("table-results").hidden = false;
       byId("chart-summary").textContent =
-        `${data.labels.length} ejes · ${data.datasets.length} ${data.datasets.length === 1 ? "serie" : "series"} · ${file.name}`;
+        `${data.labels.length} ejes · ${data.datasets.length} ${data.datasets.length === 1 ? "serie" : "series"}`;
     };
   },
   () => {
     clearChart();
     byId("chart-results").hidden = true;
     byId("chart-empty").hidden = false;
+    byId("table-results").hidden = true;
     byId("data-table").replaceChildren();
     byId("chart-legend").replaceChildren();
     byId("chart-summary").textContent = "";

@@ -9,6 +9,7 @@ export function renderChart(canvas, data, legend) {
   clearChart();
   if (!globalThis.Chart)
     throw new Error("No se pudo cargar Chart.js. Recarga la página.");
+  const fillOpacity = data.datasets.length > 1 ? 0.025 : 0.08;
   chart = new globalThis.Chart(canvas, {
     type: "radar",
     data: {
@@ -18,7 +19,7 @@ export function renderChart(canvas, data, legend) {
         return {
           ...series,
           borderColor: `hsl(${hue} 65% 38%)`,
-          backgroundColor: `hsla(${hue}, 65%, 45%, 0.08)`,
+          backgroundColor: `hsla(${hue}, 65%, 45%, ${fillOpacity})`,
           pointBackgroundColor: `hsl(${hue} 65% 38%)`,
           borderWidth: 2,
           pointRadius: 3,
@@ -37,8 +38,21 @@ export function renderChart(canvas, data, legend) {
         r: {
           min: 0,
           max: 100,
-          ticks: { stepSize: 20 },
-          pointLabels: { font: { size: 11 } },
+          ticks: {
+            stepSize: 20,
+            color: "#4f4f4a",
+            font: { size: 12 },
+            backdropColor: "rgba(255, 255, 255, 0.9)",
+          },
+          pointLabels: {
+            color: "#1c1c1c",
+            font: {
+              family: "Arial, Helvetica, sans-serif",
+              size: 12,
+              weight: 500,
+            },
+            padding: 8,
+          },
         },
       },
       plugins: {

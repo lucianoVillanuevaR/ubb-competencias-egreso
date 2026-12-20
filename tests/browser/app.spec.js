@@ -25,8 +25,22 @@ test("Originales, reemplazo, leyenda, tooltip, tabla y limpieza", async ({
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
+  await expect(page.locator("#csv-clear")).toBeHidden();
+  await expect(page.locator("#pdf-clear")).toBeHidden();
+  await expect(page.locator(".chart-footnote")).toBeHidden();
+  await expect(
+    page.getByLabel("Seleccionar CSV", { exact: true }),
+  ).toHaveAttribute("id", "csv-input");
   await page.locator("#csv-input").setInputFiles("originals/example.csv");
   await expect(page.locator("#csv-status")).toContainText("Listo");
+  await expect(page.locator("#csv-clear")).toBeVisible();
+  await expect(
+    page.getByLabel("Reemplazar CSV", { exact: true }),
+  ).toHaveAttribute("id", "csv-input");
+  await expect(page.locator(".file-picker-action").first()).toHaveText(
+    "Reemplazar CSV",
+  );
+  await expect(page.locator(".chart-footnote")).toBeVisible();
   expect(await chartState(page)).toEqual({
     labels,
     series: [{ label: "Value", data: [85, 70, 90, 75, 80, 60] }],
@@ -87,6 +101,12 @@ test("Originales, reemplazo, leyenda, tooltip, tabla y limpieza", async ({
     .toBe(1);
   await page.locator("#csv-clear").click();
   await expect(page.locator("#chart-empty")).toBeVisible();
+  await expect(page.locator("#csv-clear")).toBeHidden();
+  await expect(page.locator("#table-results")).toBeHidden();
+  await expect(
+    page.getByLabel("Seleccionar CSV", { exact: true }),
+  ).toHaveAttribute("id", "csv-input");
+  await expect(page.locator(".chart-footnote")).toBeHidden();
   expect(
     await page.evaluate(
       () => Chart.getChart(document.querySelector("canvas")) === undefined,
@@ -106,6 +126,7 @@ test("Errores y recuperación CSV", async ({ page }) => {
       .locator("#csv-input")
       .setInputFiles({ name, mimeType: "text/csv", buffer: Buffer.from(text) });
     await expect(page.locator("#csv-status")).toHaveClass("status error");
+    await expect(page.locator("#csv-clear")).toBeHidden();
     await expect(page.locator("#chart-empty")).toBeVisible();
   }
   await page.locator("#csv-input").setInputFiles("originals/example.csv");
@@ -143,14 +164,25 @@ test("PDF local, reemplazo, revocación, errores y sin envíos", async ({
     });
   await upload();
   await expect(page.locator("#pdf-preview")).toBeVisible();
+  await expect(page.locator("#pdf-clear")).toBeVisible();
+  await expect(
+    page.getByLabel("Reemplazar PDF", { exact: true }),
+  ).toHaveAttribute("id", "pdf-input");
+  await expect(page.locator(".file-picker-action").last()).toHaveText(
+    "Reemplazar PDF",
+  );
   const first = await page.locator("#pdf-frame").getAttribute("src");
   expect(first).toMatch(/^blob:/);
   await expect(page.locator("#pdf-open")).toHaveAttribute("href", first);
   await upload();
   await expect.poll(() => page.evaluate(() => window.revoked.length)).toBe(1);
   await page.locator("#pdf-clear").click();
+  await expect(page.locator("#pdf-clear")).toBeHidden();
   await expect(page.locator("#pdf-preview")).toBeHidden();
   await expect(page.locator("#pdf-frame")).not.toHaveAttribute("src");
+  await expect(
+    page.getByLabel("Seleccionar PDF", { exact: true }),
+  ).toHaveAttribute("id", "pdf-input");
   expect(await page.evaluate(() => window.revoked)).toContain(first);
   for (const [name, content] of [
     ["vacio.pdf", ""],
@@ -163,6 +195,7 @@ test("PDF local, reemplazo, revocación, errores y sin envíos", async ({
       buffer: Buffer.from(content),
     });
     await expect(page.locator("#pdf-status")).toHaveClass("status error");
+    await expect(page.locator("#pdf-clear")).toBeHidden();
     await expect(page.locator("#pdf-preview")).toBeHidden();
   }
   await upload();
@@ -177,6 +210,7 @@ test("PDF local, reemplazo, revocación, errores y sin envíos", async ({
     "Aún no has seleccionado",
   );
   await expect(page.locator("#pdf-clear")).toBeDisabled();
+  await expect(page.locator("#pdf-clear")).toBeHidden();
   expect(requests).toEqual([]);
   expect(
     await page.evaluate(() => [localStorage.length, sessionStorage.length]),
